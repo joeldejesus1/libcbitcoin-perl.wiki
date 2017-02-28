@@ -58,7 +58,7 @@ $tree->tx_add(time(),$serializedtx);
 
 ## 通知作成
 
-送信する前に通知を確認します。[通知種類開設](https://github.com/favioflamingo/libcbitcoin-perl/wiki/%E9%80%9A%E7%9F%A5%E7%A8%AE%E9%A1%9E%E9%96%8B%E8%A8%AD)を再現してみます。
+送信する前に通知を確認します。[通知種類解説](https://github.com/favioflamingo/libcbitcoin-perl/wiki/%E9%80%9A%E7%9F%A5%E7%A8%AE%E9%A1%9E%E9%96%8B%E8%A8%AD)を再現してみます。
 ```perl
 my $msg = CBitcoin::Tree::Broadcast::serialize("BR_SERVER $channel $uuid $rights");
 ```
