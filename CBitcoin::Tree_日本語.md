@@ -42,10 +42,27 @@ print "Cash Balance: ".$tree->balance()."\n";
 
 # 放送
 
-## 放送科目への移動
-現金科目から放送科目へ移動する手順は下記のとおりです。
+## 科目移動
+現金科目から放送科目へ移動する手順は下記のとおりにやれば取引記録が作成されます。
 
 ```perl
 my $serializedtx = $tree->cash_move("ROOT/CASH","ROOT/CHANNEL",10102039);
+print "TX Data:".unpack('H*',$serializedtx)."\n";
+```
+まず、その取引記録を[decode-txページ](https://blockchain.info/decode-tx)に貼り付けて内容を確認します。そして[pushtxページ](https://blockchain.info/pushtx)に貼り付けたら送信されます。
+
+上と同じように新しい取引記録を入力します。
+```perl
+$tree->tx_add(time(),$serializedtx);
 ```
 
+## 通知作成
+
+送信する前に通知を確認します。[通知種類開設](https://github.com/favioflamingo/libcbitcoin-perl/wiki/%E9%80%9A%E7%9F%A5%E7%A8%AE%E9%A1%9E%E9%96%8B%E8%A8%AD)を再現してみます。
+```perl
+my $msg = CBitcoin::Tree::Broadcast::serialize("BR_SERVER $channel $uuid $rights");
+```
+
+```perl
+my $txdata = $tree->broadcast_send("ROOT/CHANNEL","BR_SERVER $channel $uuid $rights");
+```
